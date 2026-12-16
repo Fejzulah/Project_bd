@@ -312,11 +312,11 @@ FROM payment
 WHERE payment_date BETWEEN '2026-12-01' AND '2026-12-31';
 
 -- 2. В каком месяце больше всего дней рождений у клиентов --
-SELECT EXTRACT(MONTH FROM birth_date) AS birth_month, COUNT(*) AS clients_count
+SELECT EXTRACT(MONTH FROM birth_date) AS birth_month, COUNT(*) AS clients_count -- вытаскивает только номер месяца
 FROM client
 GROUP BY birth_month
 ORDER BY clients_count DESC
-LIMIT 1;
+FETCH FIRST 1 ROW WITH TIES; --берет 1 строку и добавлет к ней если есть одинаковые
 
 -- 3. Посчитать сколько тренеров по каждой специализации --
 SELECT specialization, COUNT(*) AS coaches_count
@@ -329,7 +329,7 @@ FROM attendance a
 JOIN schedule s ON a.id_schedule = s.id_schedule
 GROUP BY s.day_of_week
 ORDER BY visits_count DESC
-LIMIT 1;
+FETCH FIRST 1 ROW WITH TIES;
 
 -- 5. Сколько зарабатывают в среднем зп месяц в течении года --
 SELECT ROUND(SUM(amount) / COUNT(DISTINCT EXTRACT(MONTH FROM payment_date)), 2) AS avg_monthly_income
